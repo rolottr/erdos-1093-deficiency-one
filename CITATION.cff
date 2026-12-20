@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Bounded Lean 4 Exclusions and Dual-C++ All-n Enumeration for Deficiency-One Binomial Coefficients (Erdős Problem #1093)"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "MIT"
+repository-code: "https://github.com/rolottr/erdos-1093-deficiency-one"
+authors:
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 kernel-verified bounded exclusions (201 <= k <= 220, n - k > 10^9, plus all-n
+  smooth-position exclusions for (k - i) * C(k, i) <= 10^9), kernel-verified k = 190
+  deficiency-one witnesses, exact transfer equivalence with the upstream Formal Conjectures
+  statement of Erdős Problem #1093 (part i), and an independent dual-C++ all-n enumeration
+  extending the computational frontier from k <= 200 to k = 201..209 (5,137,058,208,992
+  pre-filter candidates, zero hits). The open infinitude and finiteness conjectures of
+  Erdős Problem #1093 remain open.
+keywords:
+  - Erdős problems
+  - Erdős #1093
+  - Lean 4
+  - binomial coefficients
+  - deficiency
+  - smooth numbers

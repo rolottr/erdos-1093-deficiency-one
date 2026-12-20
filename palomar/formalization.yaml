@@ -1,0 +1,122 @@
+# Metadata draft for formal-proof registries such as Palomar.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Prepared for human review; do not submit automatically.
+version: "v0.4"
+
+project:
+  name: "Bounded Lean 4 Exclusions and Transfer Equivalence for Deficiency-One Binomial Coefficients (Erdős Problem #1093)"
+  description: >-
+    Lean 4 formalization of bounded exclusions and structural equivalences for Erdős Problem #1093
+    (part i): for every integer k with 201 <= k <= 220 and every good binomial coefficient C(n, k)
+    with n >= 2k, n - k > 10^9 (Local1093.bounded, excluding all deficiency-one target pairs with
+    n <= k + 10^9 in Local1093.exclusion, and excluding all k-smooth positions with
+    (k - i) * C(k, i) <= 10^9 for arbitrary n in Local1093.excludedPositions). Also proves exact
+    kernel-verified membership of both k = 190 deficiency-one pairs (Local1093.pair190) and an exact
+    transfer equivalence (Local1093.transfer) with the verbatim upstream FormalConjectures
+    Erdos1093.erdos_1093.parts.i proposition using Erdos1093.deficiency from commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35. Accompanied by an independent dual-C++ all-n
+    enumeration outside the Lean kernel covering k = 201..209 (5,137,058,208,992 candidates, 0 hits).
+    Both open conjectures of Erdős Problem #1093 remain open.
+  authors:
+    - "Nicolas Fernando Martini"
+  responsible_maintainers:
+    - "Nicolas Fernando Martini"
+  license: "MIT"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B65", "11A41", "11Y55"]
+
+sources:
+  - title: "Erdős Problem #1093"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1093"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/1093.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/1093.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: "Source of the verbatim Erdos1093.deficiency definition in Bounded/Defs.lean and the LHS proposition of Local1093.transfer in Bounded/Core.lean, pinned at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35 (identical blob to 7db2ea3b91bfbd0ab620215163e6c488bbb916d5)."
+  - title: "Estimates of the least prime factor of a binomial coefficient"
+    contributors:
+      - name: "Paul Erdős"
+        role: "author"
+      - name: "Carole B. Lacampagne"
+        role: "author"
+      - name: "John L. Selfridge"
+        role: "author"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0025-5718-1993-1199990-6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Lean 4 kernel-verified: bounded exclusions for 201 <= k <= 220 and n - k <= 10^9
+    (Local1093.bounded, Local1093.exclusion), all-n position exclusions for
+    (k - i) * C(k, i) <= 10^9 (Local1093.excludedPositions), k = 190 concrete witnesses
+    (Local1093.pair190), and exact transfer equivalence with the upstream part (i) proposition
+    (Local1093.transfer). Outside the Lean kernel: dual-C++ all-n exclusion for k = 201..209.
+    Does not resolve the open infinitude question (erdos_1093.parts.i / Local1093.Family) or
+    the open finiteness question for deficiency > 1 (erdos_1093.parts.ii).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex (gpt-6.3-astra)", "Antigravity (Gemini)"]
+      tool_setup: >-
+        Proof discovery, Lean 4 formalization, and dual C++ enumerators by Codex (gpt-6.3-astra);
+        independent cross-family blind Lean statement audit and independent blind proof and C++
+        exhaustiveness review by Antigravity (Gemini); mechanical verification via lake build,
+        leanchecker kernel replay, and out-of-band axiom audit (gate/lean_gate.py and
+        gate/lean/GateAudit.lean).
+  notes: >-
+    Reviewed and authorized for publication by Nicolas Fernando Martini (nmartini.dev@gmail.com).
+
+fidelity:
+  divergences: >-
+    Partial bounded exclusions, concrete witnesses, and transfer equivalence rather than the open
+    infinitude conjecture erdos_1093.parts.i. Erdos1093.deficiency is extracted verbatim from
+    FormalConjectures/ErdosProblems/1093.lean at commit ecc6eb8fff91580c0a16ad135adae1d1323b2c35
+    into Bounded/Defs.lean, and Local1093.transfer uses the verbatim upstream proposition on its
+    left-hand side.
+
+review:
+  status: "reviewed"
+  reviewers: ["Antigravity / Gemini (blind Lean statement audit)", "Antigravity / Gemini (blind proof & dual C++ exhaustiveness audit)", "Nicolas Fernando Martini"]
+  notes: >-
+    Cross-family blind Lean statement audit (zero objections), cross-family blind proof and dual
+    C++ exhaustiveness review (no objection found), exact Python record validation, and Lean 4
+    kernel replay + out-of-band axiom audit across all 4 modules and 38 declarations all passed.
+
+alignment:
+  namespace: "Local1093"
+  statements:
+    - source: "Exact transfer equivalence for Erdos1093.erdos_1093.parts.i"
+      lean: "Local1093.transfer"
+      module: "Bounded.Core"
+      status: "proved"
+    - source: "Bounded lower bound n - k > 10^9 for all good C(n, k) with 201 <= k <= 220"
+      lean: "Local1093.bounded"
+      module: "Bounded.Range"
+      status: "proved"
+    - source: "Bounded exclusion of deficiency-one target pairs for 201 <= k <= 220 and n <= k + 10^9"
+      lean: "Local1093.exclusion"
+      module: "Bounded.Range"
+      status: "proved"
+    - source: "All-n smooth-position exclusion for 201 <= k <= 220 and (k - i) * C(k, i) <= 10^9"
+      lean: "Local1093.excludedPositions"
+      module: "Bounded.Range"
+      status: "proved"
+    - source: "Concrete k = 190 deficiency-one witnesses"
+      lean: "Local1093.pair190"
+      module: "Bounded.Core"
+      status: "proved"
