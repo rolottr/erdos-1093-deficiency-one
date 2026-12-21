@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Local1093.transfer",
+    "Local1093.pair190",
+    "Local1093.examples",
+    "Local1093.bounded",
+    "Local1093.exclusion",
+    "Local1093.excludedPositions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

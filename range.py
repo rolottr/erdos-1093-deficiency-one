@@ -1,4 +1,6 @@
-"""Generate Lean CRT input using integer dynamic programming. No dependence on search results."""
+"""Generate Lean CRT input using integer dynamic programming. No dependence on search results.
+The output carries the Lean module-system header and the `_thm` backing names of the three
+theorems that Solution.lean declares with their public names."""
 from math import prod
 from sys import argv
 from fractions import Fraction
@@ -44,29 +46,29 @@ def lean(cs):
  return '['+', '.join('⟨%s,%s,%s⟩'%c for c in cs)+']'
 if __name__=='__main__':
  lo,hi,B=map(int,argv[1:])
- print('import Bounded.Core\n\nnamespace Local1093\nset_option maxRecDepth 8192\nset_option maxHeartbeats 8000000\n')
+ print('module\n\npublic import Bounded.Core\n\n@[expose] public section\n\nnamespace Local1093\nset_option maxRecDepth 8192\nset_option maxHeartbeats 8000000\n')
  for k in range(lo,hi+1):
   a,s,r=data(k,B)
   print(f'-- {a} residue paths\ntheorem bound{k} {{n : ℕ}} (h : 2*{k} ≤ n) (g : Good {k} n) : {B} < n-{k} :=')
   print(f'  cleared (cs := {lean(s)}) (last := {lean(r)}) (by decide +kernel) h g\n')
- print(f'theorem bounded {{k n : ℕ}} (lo : {lo} ≤ k) (hi : k ≤ {hi}) (h : 2*k ≤ n) (g : Good k n) : {B} < n-k := by')
+ print(f'theorem bounded_thm {{k n : ℕ}} (lo : {lo} ≤ k) (hi : k ≤ {hi}) (h : 2*k ≤ n) (g : Good k n) : {B} < n-k := by')
  print('  have hc : '+' ∨ '.join('k = '+str(k) for k in range(lo,hi+1))+' := by omega')
  print('  rcases hc with '+' | '.join(['rfl']*(hi-lo+1)))
  for k in range(lo,hi+1):print(f'  · exact bound{k} h g')
  print(f'''
-theorem exclusion {{k n : ℕ}} (lo : {lo} ≤ k) (hi : k ≤ {hi}) (hb : n ≤ k + {B}) :
+theorem exclusion_thm {{k n : ℕ}} (lo : {lo} ≤ k) (hi : k ≤ {hi}) (hb : n ≤ k + {B}) :
     (k,n) ∉ Target := by
   intro ht
-  have hh := bounded lo hi ht.1 ht.2.2
+  have hh := bounded_thm lo hi ht.1 ht.2.2
   omega
 
-theorem excludedPositions {{k n i : ℕ}} (lo : {lo} ≤ k) (hi : k ≤ {hi})
+theorem excludedPositions_thm {{k n i : ℕ}} (lo : {lo} ≤ k) (hi : k ≤ {hi})
     (hn : 2*k ≤ n) (hg : Good k n) (hi' : i < k) (hc : cap k i ≤ {B}) :
     n-i ∉ Nat.smoothNumbers (k+1) := by
   intro hs
   have hd := (smooth_iff (by omega) hg hi').mp hs
   have hp : 0 < cap k i := Nat.mul_pos (Nat.choose_pos hi'.le) (by omega)
   have := Nat.le_of_dvd hp hd
-  have := bounded lo hi hn hg
+  have := bounded_thm lo hi hn hg
   omega
-end Local1093''')
+end Local1093\n\nend''')

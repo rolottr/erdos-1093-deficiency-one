@@ -1,4 +1,8 @@
-import Bounded.Core
+module
+
+public import Bounded.Core
+
+@[expose] public section
 
 namespace Local1093
 set_option maxRecDepth 8192
@@ -84,7 +88,7 @@ theorem bound219 {n : ℕ} (h : 2*219 ≤ n) (g : Good 219 n) : 1000000000 < n-2
 theorem bound220 {n : ℕ} (h : 2*220 ≤ n) (g : Good 220 n) : 1000000000 < n-220 :=
   cleared (cs := [⟨13,1,1⟩, ⟨17,1,4⟩, ⟨3,1,2⟩, ⟨37,1,12⟩, ⟨2,5,27⟩, ⟨5,2,3⟩, ⟨113,1,54⟩]) (last := [⟨3,5,0⟩, ⟨2,8,0⟩, ⟨47,1,0⟩, ⟨5,3,0⟩]) (by decide +kernel) h g
 
-theorem bounded {k n : ℕ} (lo : 201 ≤ k) (hi : k ≤ 220) (h : 2*k ≤ n) (g : Good k n) : 1000000000 < n-k := by
+theorem bounded_thm {k n : ℕ} (lo : 201 ≤ k) (hi : k ≤ 220) (h : 2*k ≤ n) (g : Good k n) : 1000000000 < n-k := by
   have hc : k = 201 ∨ k = 202 ∨ k = 203 ∨ k = 204 ∨ k = 205 ∨ k = 206 ∨ k = 207 ∨ k = 208 ∨ k = 209 ∨ k = 210 ∨ k = 211 ∨ k = 212 ∨ k = 213 ∨ k = 214 ∨ k = 215 ∨ k = 216 ∨ k = 217 ∨ k = 218 ∨ k = 219 ∨ k = 220 := by omega
   rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact bound201 h g
@@ -108,19 +112,21 @@ theorem bounded {k n : ℕ} (lo : 201 ≤ k) (hi : k ≤ 220) (h : 2*k ≤ n) (g
   · exact bound219 h g
   · exact bound220 h g
 
-theorem exclusion {k n : ℕ} (lo : 201 ≤ k) (hi : k ≤ 220) (hb : n ≤ k + 1000000000) :
+theorem exclusion_thm {k n : ℕ} (lo : 201 ≤ k) (hi : k ≤ 220) (hb : n ≤ k + 1000000000) :
     (k,n) ∉ Target := by
   intro ht
-  have hh := bounded lo hi ht.1 ht.2.2
+  have hh := bounded_thm lo hi ht.1 ht.2.2
   omega
 
-theorem excludedPositions {k n i : ℕ} (lo : 201 ≤ k) (hi : k ≤ 220)
+theorem excludedPositions_thm {k n i : ℕ} (lo : 201 ≤ k) (hi : k ≤ 220)
     (hn : 2*k ≤ n) (hg : Good k n) (hi' : i < k) (hc : cap k i ≤ 1000000000) :
     n-i ∉ Nat.smoothNumbers (k+1) := by
   intro hs
   have hd := (smooth_iff (by omega) hg hi').mp hs
   have hp : 0 < cap k i := Nat.mul_pos (Nat.choose_pos hi'.le) (by omega)
   have := Nat.le_of_dvd hp hd
-  have := bounded lo hi hn hg
+  have := bounded_thm lo hi hn hg
   omega
 end Local1093
+
+end

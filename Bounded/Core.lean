@@ -1,7 +1,11 @@
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Data.Finset.Prod
-import Bounded.Defs
+module
+
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Data.Finset.Prod
+public import Bounded.Defs
+
+@[expose] public section
 
 namespace Local1093
 open Nat Erdos1093
@@ -233,7 +237,7 @@ lemma bounded_n {k n : ℕ} (ht : (k,n) ∈ Target) : n ≤ k.factorial + k := b
 
 def Family := ∀ b : ℕ, ∃ k i m, b < k ∧ Candidate k i m ∧ test k (m+i) = true
 
-theorem transfer :
+theorem transfer_thm :
     {x : ℕ × ℕ | let k := x.1; let n := x.2; 2 * k ≤ n ∧ deficiency n k = 1 ∧
       ∀ p, p.Prime → (p ∣ choose n k) → k < p}.Infinite ↔ Family := by
   change Target.Infinite ↔ Family
@@ -259,15 +263,17 @@ end Local1093
 namespace Local1093
 set_option maxRecDepth 8192
 set_option maxHeartbeats 8000000
-theorem examples :
+theorem examples_thm :
     (3,7) ∈ Target ∧ (0,0) ∉ Target ∧ (1,2) ∉ Target ∧
     (3,6) ∉ Target ∧ (8,44) ∉ Target := by
   simp only [← test_iff]
   decide +kernel
 
-theorem pair190 :
+theorem pair190_thm :
     (190,6617519208464295037527782616318420102084094) ∈ Target ∧
     (190,6617519208464295037527782616318420102084095) ∈ Target := by
   simp only [← test_iff]
   decide +kernel
 end Local1093
+
+end

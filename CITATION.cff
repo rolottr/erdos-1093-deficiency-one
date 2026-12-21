@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Bounded Lean 4 Exclusions and Dual-C++ All-n Enumeration for Deficiency-One Binomial Coefficients (Erdős Problem #1093)"
 type: software
-version: "0.1.0"
-date-released: "2026-12-20"
+version: "0.2.0"
+date-released: "2026-12-21"
 license: "MIT"
 repository-code: "https://github.com/rolottr/erdos-1093-deficiency-one"
 authors:
